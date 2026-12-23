@@ -1,0 +1,13 @@
+<Project>
+  <!-- Reproducible builds (ADR 0023): the same source and game version give a byte-identical DLL on any machine and
+       in any folder, so players can rebuild a release and compare its SHA-256 with the one on Nexus and GitHub.
+       Without these, the DLL carries the build folder's full path (in the debug directory) and the commit id of
+       whichever git repo it was built in. -->
+  <PropertyGroup>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <EnableSourceLink>false</EnableSourceLink>
+    <PathMap>$(MSBuildThisFileDirectory)=/dow4/plugins/</PathMap>
+  </PropertyGroup>
+</Project>

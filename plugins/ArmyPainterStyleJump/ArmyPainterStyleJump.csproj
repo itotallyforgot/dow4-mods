@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>ArmyPainterStyleJump</AssemblyName>
+    <Version>1.4.1</Version>
+    <Product>Painter Pivots</Product>
+    <Authors>Kalabaster</Authors>
+    <RootNamespace>ArmyPainterStyleJump</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GameDir Condition="'$(GameDir)' == ''">D:\Games\Steam\steamapps\common\DawnOfWar4\DawnOfWar4</GameDir>
+    <BepInEx>$(GameDir)\BepInEx</BepInEx>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="Author" Value="Kalabaster" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="$(BepInEx)\core\BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(BepInEx)\core\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(BepInEx)\core\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(BepInEx)\core\0Harmony.dll" Private="false" />
+    <Reference Include="$(BepInEx)\interop\*.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\McmLayout.cs" Link="McmLayout.cs" />
+    <Compile Include="..\Shared\Keys.cs" Link="Keys.cs" />
+  </ItemGroup>
+</Project>

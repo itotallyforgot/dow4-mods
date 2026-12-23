@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>AggressiveAutomations</AssemblyName>
+    <RootNamespace>AggressiveAutomations</RootNamespace>
+    <Version>0.7.0</Version>
+    <Product>Aggressive Automations</Product>
+    <Authors>Kalabaster</Authors>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GameDir Condition="'$(GameDir)' == ''">D:\Games\Steam\steamapps\common\DawnOfWar4\DawnOfWar4</GameDir>
+    <BepInEx>$(GameDir)\BepInEx</BepInEx>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="Author" Value="Kalabaster" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="$(BepInEx)\core\BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(BepInEx)\core\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(BepInEx)\core\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(BepInEx)\core\0Harmony.dll" Private="false" />
+    <Reference Include="$(BepInEx)\interop\*.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\McmLayout.cs" Link="McmLayout.cs" />
+    <Compile Include="..\Shared\LogOnce.cs" Link="LogOnce.cs" />
+    <Compile Include="..\Shared\Services.cs" Link="Services.cs" />
+    <Compile Include="..\Shared\SinglePlayer.cs" Link="SinglePlayer.cs" />
+    <Compile Include="..\Shared\Keys.cs" Link="Keys.cs" />
+    <Compile Include="..\Shared\RightClick.cs" Link="RightClick.cs" />
+    <Compile Include="..\Shared\DockBoard.cs" Link="DockBoard.cs" />
+    <Compile Include="..\Shared\DockButton.cs" Link="DockButton.cs" />
+    <Compile Include="..\Shared\DockChoice.cs" Link="DockChoice.cs" />
+    <Compile Include="..\AutoEconomy\Spots.cs" Link="Spots.cs" />
+  </ItemGroup>
+</Project>

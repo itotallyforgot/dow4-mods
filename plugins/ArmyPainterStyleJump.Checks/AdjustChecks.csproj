@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Console checks for the plugin's pure logic (AdjustMath.cs, ListMath.cs and ImportMath.cs have no Unity types). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../ArmyPainterStyleJump/AdjustMath.cs" />
+    <Compile Include="../ArmyPainterStyleJump/ListMath.cs" />
+    <Compile Include="../ArmyPainterStyleJump/ImportMath.cs" />
+    <Compile Include="../ArmyPainterStyleJump/CopyName.cs" />
+    <Compile Include="../ArmyPainterStyleJump/PivotsMath.cs" />
+  </ItemGroup>
+</Project>

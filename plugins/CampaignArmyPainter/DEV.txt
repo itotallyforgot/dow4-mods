@@ -1,0 +1,26 @@
+Campaign Colours 0.3
+
+Build from the modding-wh40k worktree:
+  dotnet build -c Release dow4/plugins/CampaignArmyPainter
+  dotnet run --project dow4/plugins/CampaignArmyPainter.Checks
+
+Install with the game closed:
+  python dow4/tools/install_campaign_painter.py install
+  python dow4/tools/install_campaign_painter.py verify
+
+Restore the previous plugin and its settings with the game closed:
+  python dow4/tools/install_campaign_painter.py restore
+
+The installer keeps its first verified rollback under this project's
+bin/rollback. It includes the prior DLL, config and picks file if present.
+Keep that directory until runtime verification and rollback are complete.
+Regenerate the install ledger after changing the installed version:
+  python _shared/tools/install_ledger.py dow4/docs/ledger-config.json dow4/docs/customization-ledger.md
+
+In the game, verify that Colours for every army opens from Army Painter,
+changes persist, and an unset secondary inherits the primary for its role.
+Start a skirmish with an AI ally and two same-faction AI opponents. Compare
+paint to the recorded role, rank and archetype. Test a story mission and one
+battle in each conquest mode. Test Apply normally and Apply aggressively
+against companion paint and Astartes Overhaul, with the companions installed.
+Record visual outcomes and log evidence in ADR 0017 before publishing.

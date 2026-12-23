@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <GameDir Condition="'$(GameDir)' == ''">D:/Games/Steam/steamapps/common/DawnOfWar4/DawnOfWar4</GameDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../CampaignArmyPainter/Rules.cs" Link="Rules.cs" />
+    <Compile Include="../CampaignArmyPainter/Forces.cs" Link="Forces.cs" />
+    <Compile Include="../CampaignArmyPainter/ForceTable.cs" Link="ForceTable.cs" />
+    <Compile Include="../CampaignArmyPainter/HookOrder.cs" Link="HookOrder.cs" />
+    <Compile Include="../ConquestColours/Picks.cs" Link="Picks.cs" />
+    <Compile Include="../Shared/SinglePlayer.cs" Link="SinglePlayer.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="$(GameDir)/BepInEx/core/0Harmony.dll" />
+    <Reference Include="$(GameDir)/BepInEx/core/MonoMod*.dll" />
+    <Reference Include="$(GameDir)/BepInEx/core/Mono.Cecil*.dll" />
+  </ItemGroup>
+</Project>

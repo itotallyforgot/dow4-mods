@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>ArtificialColours</AssemblyName>
+    <Version>0.1.6</Version>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GameDir Condition="'$(GameDir)' == ''">D:\Games\Steam\steamapps\common\DawnOfWar4\DawnOfWar4</GameDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(GameDir)\BepInEx\core\BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(GameDir)\BepInEx\core\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(GameDir)\BepInEx\core\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(GameDir)\BepInEx\core\0Harmony.dll" Private="false" />
+    <Reference Include="$(GameDir)\BepInEx\core\SemanticVersioning.dll" Private="false" />
+    <Reference Include="$(GameDir)\BepInEx\interop\*.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\ConquestColours\Picks.cs" Link="Picks.cs" />
+    <Compile Include="..\Shared\McmLayout.cs" Link="McmLayout.cs" />
+    <Compile Include="..\Shared\LogOnce.cs" Link="LogOnce.cs" />
+    <Compile Include="..\Shared\SchemeDropdown.cs" Link="SchemeDropdown.cs" />
+    <Compile Include="..\Shared\SchemeNames.cs" Link="SchemeNames.cs" />
+    <Compile Include="..\Shared\Services.cs" Link="Services.cs" />
+    <Compile Include="..\Shared\SinglePlayer.cs" Link="SinglePlayer.cs" />
+  </ItemGroup>
+</Project>
