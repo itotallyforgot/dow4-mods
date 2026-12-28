@@ -1,0 +1,29 @@
+name: security
+
+# Thin caller for the central reusable security baseline
+# (harden-runner, gitleaks, zizmor, dependency-review). Emits the frozen
+# aggregate check `security-passed`.
+#
+# security-events: write is required because GitHub validates nested-job
+# permissions at startup; the reusable's zizmor job declares it.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  baseline:
+    permissions:
+      contents: read
+      pull-requests: read
+      security-events: write
+    uses: itotallyforgot/.github/.github/workflows/security-baseline.yml@80752a3ba186d656fae22a4a7424c5c635d17325
