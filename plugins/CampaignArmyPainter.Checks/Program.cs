@@ -52,6 +52,16 @@ Eq("saved random survives reload", Pick(PickStore.Deserialize(store.Serialize(),
 store.Reroll("story:c01");
 Eq("reroll changes when possible", Pick(store) == first, false);
 Eq("only custom candidate can be used even if it is own", Pick(store, Rules.RandomMine), "mine");
+// RandomEachBattle rerolls the battle's scope as it loads: every battle differs from the one before,
+// and other scopes keep their picks.
+var battles = new PickStore();
+string NextBattle(string scope) { battles.Reroll(scope); return Rules.Resolve(Rules.RandomAll, null, pool, new[] { "mine" }, battles, scope, primary); }
+var lastStand = Rules.Resolve(Rules.RandomAll, null, pool, new[] { "mine" }, battles, "laststand", primary);
+string before = NextBattle("story:c01");
+bool everyBattleNew = true;
+for (int i = 0; i < 6; i++) { string next = NextBattle("story:c01"); everyBattleNew &= next != before && next != "mine"; before = next; }
+Eq("each battle gets a new random scheme", everyBattleNew, true);
+Eq("other scopes keep their pick", Rules.Resolve(Rules.RandomAll, null, pool, new[] { "mine" }, battles, "laststand", primary), lastStand);
 
 var enemyOrk = new RuleKey(Role.Enemy, 2, 2);
 var gorgutz = new RuleKey(Role.Story, 2, 2);

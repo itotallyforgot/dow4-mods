@@ -12,7 +12,7 @@ namespace CampaignArmyPainter;
 public sealed class Plugin : BasePlugin
 {
     public const string Id = "dow4.campaignarmypainter";
-    public const string Version = "0.3.3";
+    public const string Version = "0.3.4";
     internal static ManualLogSource L;
     internal static CampaignManager Campaign;
     internal static readonly LogOnce Reported = new();

@@ -209,6 +209,8 @@ static class PainterPanel
             () => { Settings.Enabled.Value = !Settings.Enabled.Value; Draw(); });
         Button(dialog, Settings.LastStand.Value ? "AI waves enabled" : "AI waves disabled", 156, -top + 52, 205, 43,
             () => { Settings.LastStand.Value = !Settings.LastStand.Value; Draw(); });
+        Button(dialog, Settings.RandomEachBattle.Value ? "Random: each battle" : "Random: keep", -296, -top + 52, 205, 43,
+            () => { Settings.RandomEachBattle.Value = !Settings.RandomEachBattle.Value; Draw(); });
         Button(dialog, "Reroll recent mode", 382, -top + 52, 205, 43, Schemes.Reroll);
     }
 

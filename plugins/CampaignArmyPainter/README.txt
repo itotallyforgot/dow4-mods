@@ -21,8 +21,9 @@ Apply normally lets other mods replace Campaign Colours' result. Apply
 aggressively runs after ordinary Harmony paint hooks. Other mods that apply
 colour outside that lookup can require separate compatibility work.
 
-Random picks stay fixed until you use Reroll recent mode. Story campaigns
-and Last Stand have separate picks. Other offline battles share one set.
+Random picks stay fixed until you use Reroll recent mode, or change at
+every battle with Random: each battle. Story campaigns and Last Stand have
+separate picks. Other offline battles share one set.
 Last Stand applies enemy primaries to AI waves on your screen. Other
 multiplayer and online campaigns are excluded.
 
@@ -84,6 +85,10 @@ Each row can be:
 The buttons at the bottom:
 * Colours enabled turns the whole mod on or off.
 * AI waves enabled turns the Last Stand colours on or off.
+* Random: keep / Random: each battle. Keep keeps random schemes until you
+  reroll them. Each battle picks new ones every time a battle loads, also
+  when you replay a mission. Off (keep) by default; in MCM it is
+  RandomEachBattle.
 * Reroll recent mode picks new random schemes for the kind of battle you
   played last.
 * Apply normally / Apply aggressively: see above.
@@ -117,6 +122,12 @@ The mod does not need DoW4 MCM, so there is nothing to remove there. It
 writes nothing to your saves, schemes or game files.
 
 CHANGES
+0.3.4
+* New: Random: each battle, a button at the bottom of Colours for every
+  army.
+* New: with it on, Random from all and Random from mine pick new schemes
+  every battle and every replay, for your army, allies and enemies. It is
+  off by default.
 0.3.3
 * Fixed: Apply aggressively now also wins over Conquest Colours in Planetary
   Conquest battles. Before, Conquest Colours kept the last word.

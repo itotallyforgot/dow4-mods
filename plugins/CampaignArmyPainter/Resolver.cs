@@ -29,6 +29,12 @@ static class Match
         roles = null;
         Plugin.Reported.Reset();
         PainterPanel.SetInPainter(false); // never over a match, even if the painter skipped its Cleanup
+        if (Settings.RandomEachBattle.Value)
+        {
+            string scope = Schemes.Scope(Scenario);
+            Schemes.Reroll(scope);
+            Plugin.L.LogInfo($"New random schemes for this battle ({scope}).");
+        }
     }
 
     internal static Dictionary<int, RuleKey> Roles(BattleSetup setup, BattleSlotId localSlot)

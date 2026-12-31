@@ -85,12 +85,15 @@ static class Schemes
         }
     }
 
-    internal static void Reroll()
+    internal static void Reroll() => Reroll(LastScope);
+
+    // RandomEachBattle: called as each battle loads, before any lookup, so the whole battle shares one new pick.
+    internal static void Reroll(string scope)
     {
         lock (PickLock)
         {
             picks ??= Load();
-            picks.Reroll(LastScope);
+            picks.Reroll(scope);
             Save();
         }
     }
